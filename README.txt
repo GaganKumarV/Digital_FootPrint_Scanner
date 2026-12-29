@@ -16,3 +16,5 @@ REAL GMAIL
        GOOGLE_CLIENT_ID=your-id
        GOOGLE_CLIENT_SECRET=your-secret
   5. Restart the app. Never share .env or secret.key.
+
+  client id and secret I will uplod this letter(After Deploy)
