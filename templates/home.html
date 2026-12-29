@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Digital Footprint Scanner</title>
+
+    <script>let t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||"dark"</script><link rel=stylesheet href=/static/style.css><link rel=stylesheet href=/static/app.css><script src=/static/app.js defer></script>
+    
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+{% include "splash.html" %}
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="/" class="logo">
+        Footprint<span>Scanner</span>
+    </a>
+
+    <nav class="nav-links">
+        
+        <a href="/">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#privacy">Privacy</a>
+        {% if not g.user %}<a href="/demo">Demo</a>{% endif %}{% if g.user %}<a href="/dashboard">Dashboard</a>{% else %}<a href="/login">Login</a>{% endif %}
+
+        {% if g.user %}{% else %}<a href="/register" class="btn btn-primary">
+            Get Started
+        </a>{% endif %}
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch light or dark theme">🌓</button>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero section-wrap">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            YOUR DIGITAL LIFE. UNDER YOUR CONTROL.
+        </span>
+
+        <h1>
+            Discover Your<br>
+            <span>Digital Footprint.</span>
+        </h1>
+
+        <p class="hero-description">
+            Understand your online presence, discover accounts
+            linked to your email, and take control of your
+            digital privacy with a privacy-focused scanner.
+        </p>
+
+        <blockquote class="hero-quote">
+            <p>
+                "Your online life is part of your story.
+                Make sure you're the one writing it."
+            </p>
+            <cite>— Footprint Scanner</cite>
+        </blockquote>
+
+        <div class="hero-buttons">
+            <a href="#how-it-works" class="btn btn-primary">
+                Explore How It Works ↗
+            </a>
+
+            {% if g.user %}{% else %}<a href="/register" class="btn btn-secondary">
+                Get Started
+            </a>{% endif %}
+        </div>
+
+        <div class="trust-note">
+            ✓ You choose whether to connect your account
+        </div>
+
+    </div>
+
+    <!-- HERO VISUAL -->
+    <div class="hero-visual">
+
+        <div class="glass-panel scan-panel">
+
+            <div class="panel-top">
+                <span class="status-dot"></span>
+                FOOTPRINT OVERVIEW
+                <span class="panel-menu">•••</span>
+            </div>
+
+            <div class="scan-ring">
+                <div class="scan-core">✦</div>
+            </div>
+
+            <h3>Your Online Presence</h3>
+            <p>A clearer view, in one place.</p>
+
+            <div class="mini-stats">
+                <div>
+                    <strong>24</strong>
+                    <span>Services*</span>
+                </div>
+
+                <div>
+                    <strong>05</strong>
+                    <span>Categories*</span>
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    <span>Duplicates*</span>
+                </div>
+            </div>
+
+            <small class="sample-label">
+                ILLUSTRATIVE SAMPLE DATA
+            </small>
+
+        </div>
+
+        <div class="floating-chip chip-top">
+            ✧ Privacy-first design
+        </div>
+
+        <div class="floating-chip chip-bottom">
+            ⌁ Your data. Your control.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section-wrap section" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            SIMPLE & TRANSPARENT
+        </span>
+
+        <h2>
+            How <span>Footprint Scanner</span> Works
+        </h2>
+
+        <p>
+            Discover accounts connected to your email through
+            a clear and permission-led process.
+        </p>
+
+    </div>
+
+    <div class="workflow-grid">
+
+        <article class="workflow-card">
+            <span class="workflow-number">01</span>
+            <div class="workflow-icon">✉</div>
+            <h3>Connect Gmail</h3>
+            <p>
+                Sign in through Google and review the requested
+                permissions. You decide whether to connect.
+            </p>
+            <span class="workflow-tag">Your Authorization</span>
+        </article>
+
+        <article class="workflow-card">
+            <span class="workflow-number">02</span>
+            <div class="workflow-icon">⌕</div>
+            <h3>Discover Accounts</h3>
+            <p>
+                Identify relevant account and verification
+                messages using authorized Gmail data.
+            </p>
+            <span class="workflow-tag">Account Discovery</span>
+        </article>
+
+        <article class="workflow-card">
+            <span class="workflow-number">03</span>
+            <div class="workflow-icon">◇</div>
+            <h3>Organize Results</h3>
+            <p>
+                Clean duplicate entries and group discovered
+                services into useful categories.
+            </p>
+            <span class="workflow-tag">Smart Organization</span>
+        </article>
+
+        <article class="workflow-card">
+            <span class="workflow-number">04</span>
+            <div class="workflow-icon">▥</div>
+            <h3>Understand Your Footprint</h3>
+            <p>
+                Review discovered services and identify
+                accounts you may want to manage.
+            </p>
+            <span class="workflow-tag">Privacy Insights</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- PRIVACY -->
+<section class="section-wrap section" id="privacy">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            PRIVACY BY DESIGN
+        </span>
+
+        <h2>
+            Your Inbox Is Personal.<br>
+            <span>Your Privacy Should Be Too.</span>
+        </h2>
+
+        <p>
+            Understand your online accounts without turning
+            your inbox into a permanent data store.
+        </p>
+
+    </div>
+
+    <div class="privacy-banner glass-panel">
+
+        <div class="privacy-banner-icon">♧</div>
+
+        <div>
+            <h3>Your Data. Your Permission. Your Control.</h3>
+
+            <p>
+                We aim to use only information necessary for
+                account discovery and retain the minimum required
+                for your footprint dashboard.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="privacy-grid">
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">⌑</div>
+            <h3>You Authorize Access</h3>
+            <p>
+                Google OAuth allows you to review requested
+                permissions. We never ask for your Google
+                password directly.
+            </p>
+        </article>
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">↗</div>
+            <h3>Purpose-Limited Access</h3>
+            <p>
+                Gmail information is intended for account
+                discovery, not sending emails or managing
+                your inbox.
+            </p>
+        </article>
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">▤</div>
+            <h3>Minimal Data Retention</h3>
+            <p>
+                The proposed design stores discovered service
+                names and relevant dates instead of complete
+                email messages.
+            </p>
+        </article>
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">⊘</div>
+            <h3>No Data Selling</h3>
+            <p>
+                The service is intended for account discovery
+                and privacy insights, not selling Google
+                user data or advertising.
+            </p>
+        </article>
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">⌁</div>
+            <h3>Secure Handling</h3>
+            <p>
+                HTTPS, access controls and appropriate
+                protection for stored tokens and
+                user information.
+            </p>
+        </article>
+
+        <article class="privacy-card">
+            <div class="privacy-card-icon">↻</div>
+            <h3>Disconnect & Delete</h3>
+            <p>
+                Users should be able to disconnect Google
+                authorization and request deletion
+                of application data.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD PREVIEW -->
+<section class="section-wrap section" id="demo-preview">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            PRODUCT PREVIEW
+        </span>
+
+        <h2>
+            Your Digital Life.<br>
+            <span>Visualized.</span>
+        </h2>
+
+        <p>
+            Here's a sample view of how discovered accounts
+            could appear inside your dashboard.
+        </p>
+
+    </div>
+
+    <div class="demo-dashboard glass-panel">
+
+        <div class="demo-topbar">
+            <strong>
+                <span class="status-dot"></span>
+                Footprint Overview
+            </strong>
+
+            <span class="demo-badge">
+                SAMPLE DATA
+            </span>
+        </div>
+
+        <div class="demo-stats">
+
+            <div class="demo-stat">
+                <span>Discovered Services</span>
+                <strong>24</strong>
+                <small>Illustrative result</small>
+            </div>
+
+            <div class="demo-stat">
+                <span>Categories</span>
+                <strong>05</strong>
+                <small>Sample grouping</small>
+            </div>
+
+            <div class="demo-stat">
+                <span>Duplicates</span>
+                <strong>03</strong>
+                <small>Example cleanup</small>
+            </div>
+
+        </div>
+
+        <h3 class="demo-list-title">
+            Example Discovered Accounts
+        </h3>
+
+        <div class="demo-service">
+            <div class="service-icon social-icon">S</div>
+            <div class="service-info">
+                <strong>Social Platform</strong>
+                <span>Social Media</span>
+            </div>
+            <span class="service-status">Detected</span>
+        </div>
+
+        <div class="demo-service">
+            <div class="service-icon shop-icon">M</div>
+            <div class="service-info">
+                <strong>Shopping Website</strong>
+                <span>Shopping</span>
+            </div>
+            <span class="service-status">Detected</span>
+        </div>
+
+        <div class="demo-service">
+            <div class="service-icon work-icon">W</div>
+            <div class="service-info">
+                <strong>Work Platform</strong>
+                <span>Productivity</span>
+            </div>
+            <span class="service-status">Detected</span>
+        </div>
+
+        <p class="demo-disclaimer">
+            Fictional sample results. Real discovery requires
+            Google OAuth and Gmail API integration.
+        </p>
+
+        {% if g.user %}{% else %}<a href="/register" class="btn btn-primary demo-cta">
+            Get Started
+        </a>{% endif %}
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <a href="/" class="logo">
+        Footprint<span>Scanner</span>
+    </a>
+
+    <p>© 2026 Digital Footprint Scanner</p>
+
+    <div>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="#privacy">Our Privacy Approach</a>
+    </div>
+
+</footer>
+
+
+
+</body>
+</html>

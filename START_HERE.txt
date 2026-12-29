@@ -1,0 +1,26 @@
+DIGITAL FOOTPRINT SCANNER
+
+TO START
+1. Right-click the ZIP, choose "Extract All", and open the new folder.
+2. Double-click START.bat. A black window opens, then your browser.
+3. Keep the black window open while using the app. Close it to stop.
+
+TO USE
+1. Register (this account is only on your computer).
+2. Gmail accounts > Use demo data > Scan now.
+3. Look at Dashboard, Insights and Websites.
+
+WHAT IS WHERE
+app.py       the program
+templates    home page and loading screen
+static       colors, design and animations
+dfs.db       your saved data (appears after first use)
+
+TO SCAN A REAL GMAIL
+Follow "REAL GMAIL" in README.txt. This is a one-time Google setup.
+
+KEEP PRIVATE
+Do not share .env, secret.key or dfs.db.
+
+IMPORTANT
+This runs on your computer only. Other people cannot open it over the internet.
